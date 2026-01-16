@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source "./src/**/*.{ts,tsx,js,jsx,mdx}";
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -14,8 +16,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
   }
 }
 
@@ -23,4 +25,48 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────── */
+/* Toast Global Animations                                      */
+/* ─────────────────────────────────────────────────────────── */
+
+.toast-box {
+  will-change: transform, opacity;
+}
+
+/* 마운트 시 등장 */
+.toast-enter {
+  animation: slideUpFadeIn var(--enter-ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 닫힐 때 하강 */
+.toast-exit {
+  pointer-events: none;
+  animation: slideDownFadeOut var(--exit-ms) cubic-bezier(0.55, 0, 0.85, 0.36)
+    both;
+}
+
+/* 아래 → 위 + 페이드 인 */
+@keyframes slideUpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 위 → 아래 + 페이드 아웃 */
+@keyframes slideDownFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(32px);
+  }
 }
