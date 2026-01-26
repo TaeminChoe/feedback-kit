@@ -57,10 +57,11 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
     (
       children: ComponentType<any>,
       data?: any,
-      onClose?: (data: any) => void
+      onClose?: (data: any) => void,
+      size?: "md"| "lg",
     ) => {
       const newModal: ModalType = {
-        size: "md",
+        size: size ?? "md",
         children,
         open: true,
         id: `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
